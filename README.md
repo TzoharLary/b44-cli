@@ -10,15 +10,15 @@
 
 <br>
 
-**כלי שורת פקודה מקצועי לניהול יישומי Base44**
+**A powerful command-line interface for Base44 database management**
 
-*נוצר ע"י [צוהר לרי](https://github.com/TzoharLary)*
+*Created by [Tzohar Lary](https://github.com/TzoharLary)*
 
 <br>
 
 ---
 
-[📦 התקנה מהירה](#-quick-start) • [📖 אינדקס תיעוד](#-documentation) • [🤖 מדריך AI](#-ai-agents)
+[📦 Quick Start](#-quick-start) • [✨ Features](#-features) • [📖 Documentation](#-documentation) • [🤖 AI Agents](#-ai-agents)
 
 ---
 
@@ -27,7 +27,56 @@
 <br>
 
 > [!CAUTION]
-> **פרויקט לא רשמי** — כלי זה פותח על ידי הקהילה ואינו משויך רשמית לחברת Base44. השימוש באחריות המשתמש.
+> **Unofficial Project** — This CLI is a community tool and is **not** affiliated with or endorsed by Base44. Use at your own risk.
+
+<br>
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 🗃️ Entity Management
+Full CRUD operations via Gateway
+- Query with filters & pagination
+- Create single or bulk records
+- Update with JSON or file input
+- Delete by ID or filter
+
+</td>
+<td width="50%">
+
+### 📊 Data Analysis
+Deep insights into your data
+- Schema inspection
+- Data quality reports
+- Field size analysis
+- Distinct value counts
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🔌 Integrations
+Connect to external services
+- Invoke LLMs with context
+- Call any integration endpoint
+- JSON schema responses
+
+</td>
+<td width="50%">
+
+### 🎨 Premium UI
+Beautiful terminal experience
+- Animated spinners
+- Styled output
+- Branded banners
+
+</td>
+</tr>
+</table>
 
 <br>
 
@@ -38,33 +87,44 @@
 git clone https://github.com/TzoharLary/base44-cli.git
 cd base44-cli && npm install && npm link
 
-# 2. Initialize
-b44cli init
+# 2. Deploy Gateway (see docs/getting-started.md)
+# You MUST deploy the backend function 'cliGatewayThin' first.
+
+# 3. Configure .env
+# Set BASE44_GATEWAY_URL, BASE44_API_KEY, and BASE44_APP_ID
+
+# 4. Verify Setup
+b44cli env
+
+# 5. Run Your First Query
+b44cli query -e Updates -l 5
+
+# 6. Analyze Data Structure
+b44cli analyze -e Updates schema
 ```
 
-> **[למדריך ההתקנה המלא (Setup Guide) »](docs/getting-started.md)**
+> 📘 **Full setup instructions** → **[docs/getting-started.md](docs/getting-started.md)**
 
 <br>
 
-## 📖 תיעוד (Documentation)
+## 📖 Documentation
 
-התיעוד מחולק לנושאים לנוחיותך:
-
-| מסמך | תיאור |
-|:---|:---|
-| **[🚀 Getting Started](docs/getting-started.md)** | מדריך התקנה, הגדרת Gateway, ופקודות ראשונות (`init`, `auth`). |
-| **[🗃️ Data Management](docs/data-management.md)** | ניהול נתונים מלא: יצירה, קריאה, עדכון ומחיקה (`CRUD`). |
-| **[📊 Data Analysis](docs/analyzers.md)** | כלי ניתוח נתונים: סכמה, איכות, גודל ועוד (`analyze`). |
-| **[⚡ Automation](docs/automation.md)** | אוטומציה מתקדמת: Pipelines, פונקציות ואינטגרציות (`pipe`, `func`). |
-| **[🤖 AI Agents](docs/ai-agents.md)** | ניהול שיחות עם סוכני AI (`agents`). |
-| **[🛡️ Administration](docs/administration.md)** | ניהול משתמשים ולוגים (`users`, `logs`). |
-| **[🛠️ Development](docs/development.md)** | מדריך למפתחים המעוניינים לתרום לפרויקט. |
+| Document | Description |
+|:---------|:------------|
+| **[📦 Getting Started](docs/getting-started.md)** | Installation, Gateway deployment, configuration |
+| **[🗃️ Data Management](docs/data-management.md)** | Full CRUD operations: query, create, update, delete |
+| **[📊 Analyzers](docs/analyzers.md)** | Data analysis tools: schema, quality, size, distinct |
+| **[⚡ Automation](docs/automation.md)** | Pipelines, functions, and integrations |
+| **[🤖 AI Agents](docs/ai-agents.md)** | Managing agent conversations |
+| **[🛡️ Administration](docs/administration.md)** | User management and logs |
+| **[🛠️ Development](docs/development.md)** | Architecture, testing, contributing |
 
 <br>
 
-## 🤖 AI Agents Guide
+## 🤖 AI Agents
 
-אם אתה סוכן AI (או מפתח בוטים), אנא קרא את המדריך הייעודי:
+If you are an AI agent (or building bots), please read the dedicated guide:
+
 👉 **[AI Agent Guide (Intents & Prompts)](docs/ai-guide.md)**
 
 <br>

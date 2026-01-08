@@ -198,6 +198,6 @@ chore: upgrade dependencies
 
 <div align="center">
 
-**[← Back to README](README.md)** • **[Setup Guide →](SETUP.md)**
+**[← Back to README](../README.md)** • **[Getting Started →](getting-started.md)**
 
 </div>

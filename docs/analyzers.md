@@ -1,109 +1,357 @@
-<div dir="rtl" style="text-align: right;">
+<div align="center">
 
-# 📊 Base44 CLI Analyzers Guide
+# 📊 Data Analyzers
 
-מדריך זה מפרט את יכולות הניתוח השונות הזמינות בפקודה `b44cli analyze`.
-כל אנלייזר נועד לספק תובנה שונה על הנתונים שלכם.
+### Deep Insights Into Your Base44 Data
 
-## שימוש כללי
+<br>
 
-```bash
-b44cli analyze -e <EntityName> <AnalyzerType> [options]
-```
-
----
-
-## 1. Size Analyzer (`size`)
-
-מנתח את משקל הנתונים (בבתים) עבור כל שדה. שימושי לאיתור שדות "כבדים" שמנפחים את מסד הנתונים.
-
-*   **קלט:** סורק את כל השדות ברשומות.
-*   **פלט:** רשימת שדות מדורגת לפי גודל כולל (Total Size).
-*   **נתונים בפלט:**
-    *   `rank`: דירוג השדה (1 = הכבד ביותר).
-    *   `totalSize`: סך הכל תווים/בתים שתופס השדה בכל הרשומות שנבדקו.
-    *   `avgSize`: גודל ממוצע לרשומה.
-    *   `fillRate`: באיזה אחוז מהרשומות השדה קיים.
-
-**דוגמה:**
-```bash
-b44cli analyze -e Posts size
-```
+[![Schema](https://img.shields.io/badge/Schema-Structure-22c55e?style=for-the-badge)](#-schema-analyzer)
+[![Quality](https://img.shields.io/badge/Quality-Completeness-3b82f6?style=for-the-badge)](#-quality-analyzer)
+[![Size](https://img.shields.io/badge/Size-Storage-f59e0b?style=for-the-badge)](#-size-analyzer)
+[![Length](https://img.shields.io/badge/Length-Fields-8b5cf6?style=for-the-badge)](#-length-analyzer)
+[![Distinct](https://img.shields.io/badge/Distinct-Values-ef4444?style=for-the-badge)](#-distinct-analyzer)
 
 ---
 
-## 2. Quality Analyzer (`quality`)
+</div>
 
-בודק את איכות ושלמות הנתונים. מסייע בזיהוי שדות ריקים או לא עקביים.
+<br>
 
-*   **קלט:** סורק את כל השדות.
-*   **פלט:** רשימת שדות ממוינת לפי אחוז המילוי (מהגרוע לטוב).
-*   **נתונים בפלט:**
-    *   `filled`: מספר רשומות עם ערך תקין.
-    *   `empty`: מספר רשומות עם ערך ריק (מחרוזת ריקה / אובייקט ריק).
-    *   `null`: מספר רשומות בהן השדה `null` או `undefined`.
-    *   `fillRate`: אחוז הרשומות התקינות.
-    *   `types`: טיפוסי הנתונים שנמצאו בשדה (למשל `string, null`).
+The `analyze` command provides powerful data analysis tools to understand your entities' structure, quality, and content.
 
-**דוגמה:**
+<br>
+
+## 🚀 Quick Start
+
 ```bash
-b44cli analyze -e Users quality
+# Analyze entity schema
+b44cli analyze -e Updates schema
+
+# Check data quality
+b44cli analyze -e Products quality
+
+# List all available analyzers
+b44cli analyzers
 ```
+
+<br>
+
+## 📋 Common Options
+
+| Option | Description | Default |
+|:-------|:------------|:--------|
+| `-e, --entity` | Entity name (required) | — |
+| `-l, --limit` | Max records to analyze | `500` |
+| `--top` | Number of top results to show | `10` |
+| `-o, --output` | Output format: `json`, `table` | `json` |
+| `--save` | Save output to file | — |
+
+<br>
 
 ---
 
-## 3. Schema Analyzer (`schema`)
+## 🔬 Schema Analyzer
 
-ממפה את מבנה הנתונים בפועל (Schema Discovery).
+Inspects the structure of your entity, showing all fields with their types and sample values.
 
-*   **קלט:** סורק את כל השדות.
-*   **פלט:** רשימת שדות אלפביתית והטיפוסים שלהם.
-*   **נתונים בפלט:**
-    *   `field`: שם השדה.
-    *   `type`: טיפוס הנתונים (למשל `string`, `boolean`, `number`, `array`). אם יש ערכים מעורבים, יציג למשל `string | number`.
+<br>
 
-**דוגמה:**
+### Usage
+
 ```bash
-b44cli analyze -e Products schema
+b44cli analyze -e <Entity> schema
 ```
+
+<br>
+
+### Example Output
+
+```json
+{
+  "entityName": "Products",
+  "recordCount": 150,
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false,
+      "sample": "prod-abc123"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "nullable": false,
+      "sample": "Premium Widget"
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "nullable": true,
+      "sample": 29.99
+    },
+    {
+      "name": "tags",
+      "type": "array",
+      "nullable": true,
+      "sample": ["electronics", "sale"]
+    }
+  ]
+}
+```
+
+<br>
+
+### Use Cases
+
+- 🔍 Discover available fields before querying
+- 📝 Document your data model
+- 🐛 Debug unexpected data types
+
+<br>
 
 ---
 
-## 4. Length Analyzer (`length`)
+## ✅ Quality Analyzer
 
-בודק את אורך התוכן של **שדה ספציפי**. שימושי למציאת חריגות (טקסטים ארוכים מדי או קצרים מדי).
+Measures data completeness by checking for null/empty values in each field.
 
-*   **דגלים נדרשים:** `--field <name>`
-*   **דגלים אופציונליים:**
-    *   `--threshold <n>`: סף לאורך (ברירת מחדל: 100).
-    *   `--mode <lt|gt>`: מצב השוואה - קטן מ (`lt`) או גדול מ (`gt`).
-*   **פלט:** סטטיסטיקות אורך ורשימת רשומות שעונות על התנאי.
-*   **נתונים בפלט:**
-    *   `min/max/avg`: נתוני אורך כלליים.
-    *   `matchingCount`: כמה רשומות נמצאו תואמות לסף.
-    *   `matchingRecords`: רשימת ה-IDs והאורך שלהם, כולל תצוגה מקדימה (preview) של התוכן.
+<br>
 
-**דוגמה (מציאת כותרות ארוכות מ-50 תווים):**
+### Usage
+
 ```bash
-b44cli analyze -e Articles length --field title --threshold 50 --mode gt
+b44cli analyze -e <Entity> quality
 ```
+
+<br>
+
+### Example Output
+
+```json
+{
+  "entityName": "Users",
+  "recordCount": 500,
+  "fields": [
+    {
+      "name": "email",
+      "filled": 500,
+      "empty": 0,
+      "fillRate": "100%"
+    },
+    {
+      "name": "phone",
+      "filled": 423,
+      "empty": 77,
+      "fillRate": "84.6%"
+    },
+    {
+      "name": "avatar_url",
+      "filled": 156,
+      "empty": 344,
+      "fillRate": "31.2%"
+    }
+  ]
+}
+```
+
+<br>
+
+### Use Cases
+
+- 📊 Identify incomplete records
+- 🎯 Prioritize data cleanup efforts
+- 📈 Track data quality over time
+
+<br>
 
 ---
 
-## 5. Distinct Analyzer (`distinct`)
+## 📦 Size Analyzer
 
-סופר ערכים ייחודיים ב**שדה ספציפי**. שימושי להבנת התפלגות קטגוריות או סטטוסים.
+Calculates the storage size of each field across all records.
 
-*   **דגלים נדרשים:** `--field <name>`
-*   **פלט:** רשימת הערכים הנפוצים ביותר.
-*   **נתונים בפלט:**
-    *   `uniqueValues`: סה"כ ערכים שונים שנמצאו.
-    *   `nullCount`: כמה פעמים הופיע null.
-    *   `values`: טבלה של הערך (`value`) ומספר המופעים שלו (`count`), מדורג מהנפוץ לנדיר.
+<br>
 
-**דוגמה (בדיקת התפלגות סטטוסים):**
+### Usage
+
 ```bash
-b44cli analyze -e Orders distinct --field status
+b44cli analyze -e <Entity> size
 ```
+
+<br>
+
+### Example Output
+
+```json
+{
+  "entityName": "Articles",
+  "recordCount": 200,
+  "totalSize": "4.2 MB",
+  "fields": [
+    {
+      "name": "content",
+      "totalSize": "3.8 MB",
+      "avgSize": "19 KB",
+      "percentage": "90.5%"
+    },
+    {
+      "name": "summary",
+      "totalSize": "245 KB",
+      "avgSize": "1.2 KB",
+      "percentage": "5.8%"
+    }
+  ]
+}
+```
+
+<br>
+
+### Use Cases
+
+- 💾 Identify storage-heavy fields
+- 🧹 Find candidates for cleanup
+- 📉 Optimize data transfer
+
+<br>
+
+---
+
+## 📏 Length Analyzer
+
+Finds records with field values above or below a specified length threshold.
+
+<br>
+
+### Usage
+
+```bash
+b44cli analyze -e <Entity> length --field <fieldName> --threshold <n> --mode <lt|gt>
+```
+
+<br>
+
+### Options
+
+| Option | Description | Default |
+|:-------|:------------|:--------|
+| `--field` | Field name to analyze (required) | — |
+| `--threshold` | Character length threshold | `100` |
+| `--mode` | Comparison mode: `lt` (less than) or `gt` (greater than) | `lt` |
+| `--top` | Number of results to return | `10` |
+
+<br>
+
+### Examples
+
+```bash
+# Find articles with short descriptions (< 50 chars)
+b44cli analyze -e Articles length --field description --threshold 50 --mode lt
+
+# Find products with long titles (> 100 chars)
+b44cli analyze -e Products length --field title --threshold 100 --mode gt
+```
+
+<br>
+
+### Use Cases
+
+- 📝 Find records needing content expansion
+- ✂️ Identify overly long values that may need truncation
+- 🔍 Quality assurance checks
+
+<br>
+
+---
+
+## 🎯 Distinct Analyzer
+
+Shows unique values for a specific field with their occurrence counts.
+
+<br>
+
+### Usage
+
+```bash
+b44cli analyze -e <Entity> distinct --field <fieldName>
+```
+
+<br>
+
+### Options
+
+| Option | Description | Default |
+|:-------|:------------|:--------|
+| `--field` | Field name to analyze (required) | — |
+| `--top` | Number of top values to show | `10` |
+
+<br>
+
+### Example
+
+```bash
+b44cli analyze -e Orders distinct --field status --top 5
+```
+
+<br>
+
+### Example Output
+
+```json
+{
+  "entityName": "Orders",
+  "field": "status",
+  "distinctCount": 5,
+  "values": [
+    { "value": "completed", "count": 1250, "percentage": "62.5%" },
+    { "value": "pending", "count": 450, "percentage": "22.5%" },
+    { "value": "cancelled", "count": 200, "percentage": "10.0%" },
+    { "value": "refunded", "count": 80, "percentage": "4.0%" },
+    { "value": "processing", "count": 20, "percentage": "1.0%" }
+  ]
+}
+```
+
+<br>
+
+### Use Cases
+
+- 📊 Distribution analysis
+- 🏷️ Discover all category/status values
+- 🔍 Find unexpected or invalid values
+
+<br>
+
+---
+
+## 📋 List All Analyzers
+
+To see all available analyzers with descriptions:
+
+```bash
+b44cli analyzers
+```
+
+<br>
+
+**Output:**
+
+```
+📊 Available Analyzers:
+
+   schema       Inspect entity structure and field types
+   quality      Measure data completeness per field
+   size         Calculate storage size by field
+   length       Find records by field value length
+   distinct     Show unique values with counts
+```
+
+<br>
+
+---
+
+<div align="center">
+
+**[← Data Management](data-management.md)** • **[Automation →](automation.md)**
 
 </div>
