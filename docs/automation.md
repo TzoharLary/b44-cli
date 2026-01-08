@@ -1,75 +1,72 @@
-<div dir="rtl" style="text-align: right;">
+# ⚡ Automation & Integrations
 
-# ⚡ אוטומציה ואינטגרציות (Automation & Integrations)
+This guide covers the advanced capabilities of the CLI: running data pipelines, executing Backend functions, and connecting to external systems.
 
-מדריך זה מכסה את היכולות המתקדמות של ה-CLI: הרצת צינורות נתונים (Pipelines), הפעלת פונקציות Backend, וחיבור למערכות חיצוניות.
+## 🔄 Data Pipelines (`pipe`)
 
-## 🔄 צינורות נתונים (`pipe`)
+The `pipe` command allows you to transfer data from a source to a target, while performing transformations. Useful for migrations, backups, or structure changes (ETL).
 
-הפקודה `pipe` מאפשרת להעביר נתונים ממקור ליעד, תוך כדי ביצוע טרנספורמציות. שימושי למיגרציות, גיבויים, או שינויי מבנה (ETL).
-
-#### תחביר בסיסי
+#### Basic Syntax
 ```bash
 b44cli pipe -e <SourceEntity> [options]
 ```
 
-#### ארגומנטים מרכזיים:
-*   `-e, --entity`: ישות המקור.
-*   `--target`: ישות היעד (אם רוצים לכתוב).
-*   `-t, --transform`: הגדרת מיפוי שדות. פורמט: `sourceField:targetField,!excludeField`.
-*   `--dry-run`: הרצה "יבשה" ללא כתיבה בפועל (לצורך בדיקה).
+#### Main Arguments:
+*   `-e, --entity`: Source entity.
+*   `--target`: Target entity (if you want to write).
+*   `-t, --transform`: Field mapping definition. Format: `sourceField:targetField,!excludeField`.
+*   `--dry-run`: "Dry" run without actual writing (for testing).
 
-#### דוגמאות:
+#### Examples:
 
-1.  **העתקת נתונים בין ישויות עם שינוי שם שדה:**
-    העתקה מ-`OldPosts` ל-`Posts`, שינוי `content` ל-`body`, והתעלמות משדה `legacy_id`.
+1.  **Copying data between entities with field name change:**
+    Copy from `OldPosts` to `Posts`, change `content` to `body`, and ignore `legacy_id` field.
     ```bash
     b44cli pipe -e OldPosts --target Posts --transform "content:body,!legacy_id"
     ```
 
-2.  **יצוא מסונן לקובץ JSON:**
+2.  **Filtered export to JSON file:**
     ```bash
     b44cli pipe -e Users --filter '{"active": true}' --save ./active_users.json
     ```
 
 ---
 
-## λ הפעלת פונקציות (`func`)
+## λ Function Execution (`func`)
 
-הפקודה `func` מאפשרת להפעיל פונקציות Backend (Cloud Functions) שרצות בצד השרת של Base44.
+The `func` command allows you to execute Backend functions (Cloud Functions) that run on the Base44 server.
 
-#### תחביר
+#### Syntax
 ```bash
 b44cli func <FunctionName> -d <JSON>
 ```
 
-#### דוגמאות:
+#### Examples:
 
-1.  **הפעלת דוח שבועי:**
+1.  **Run weekly report:**
     ```bash
     b44cli func generateWeeklyReport -d '{"week": 42, "year": 2024}'
     ```
 
 ---
 
-## 🔌 אינטגרציות (`int` / `conn`)
+## 🔌 Integrations (`int` / `conn`)
 
-ה-CLI תומך בהפעלת אינטגרציות חיצוניות (כגון שליחת אימייל, חיבור ל-Slack וכו').
+The CLI supports external integrations (such as sending email, connecting to Slack, etc.).
 
-#### ניהול חיבורים (`conn`)
-קבלת Access Token עבור שירות מחובר:
+#### Connection Management (`conn`)
+Get Access Token for a connected service:
 
 ```bash
 b44cli conn google
 ```
 
-#### הפעלת אינטגרציה (`int`)
-הפעלת נקודת קצה (Endpoint) של חבילת אינטגרציה.
+#### Integration Execution (`int`)
+Execute an endpoint of an integration package.
 
 ```bash
 b44cli int gmail sendEmail -d '{"to": "user@co.il", "subject": "Hello", "body": "World"}'
 ```
 
 ---
-[חזרה לתוכן העניינים](../README.md)
-</div>
+[Back to Table of Contents](../README.md)

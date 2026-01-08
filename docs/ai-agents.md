@@ -1,46 +1,43 @@
-<div dir="rtl" style="text-align: right;">
+# 🤖 AI Agents Management
 
-# 🤖 ניהול סוכנים (AI Agents)
+The CLI allows you to manage conversations with AI agents, view conversation history, and create new interactions. This capability is especially useful for testing bots and chat systems.
 
-ה-CLI מאפשר לנהל שיחות עם סוכני AI, לצפות בהיסטוריית שיחות וליצור אינטראקציות חדשות. יכולת זו שימושית במיוחד לבדיקת בוטים ומערכות צ'אט.
+## Commands (`agents`)
 
-## פקודות (`agents`)
-
-#### רשימת שיחות (`list`)
-הצגת רשימת כל השיחות הקיימות במערכת.
+#### List Conversations (`list`)
+Display a list of all existing conversations in the system.
 
 ```bash
 b44cli agents list -l 5
 ```
 
-#### קבלת שיחה ספציפית (`get`)
-שליפת תוכן מלא של שיחה (כולל ההודעות) לפי ID.
+#### Get Specific Conversation (`get`)
+Retrieve full content of a conversation (including messages) by ID.
 
 ```bash
 b44cli agents get <ConversationID>
 ```
 
-#### יצירת שיחה חדשה (`create`)
-התחלת שיחה חדשה מול סוכן ספציפי.
+#### Create New Conversation (`create`)
+Start a new conversation with a specific agent.
 
 ```bash
 b44cli agents create <AgentName>
 ```
 
-#### שליחת הודעה (`send`)
-שליחת הודעת טקסט לתוך שיחה קיימת.
+#### Send Message (`send`)
+Send a text message into an existing conversation.
 
 ```bash
 b44cli agents send <ConversationID> "Hello, agent!"
 ```
 
-#### קבלת קישור לוואטסאפ (`whatsapp`)
-קבלת הקישור (Deep Link) להתחלת שיחה עם הסוכן בוואטסאפ (אם מוגדר).
+#### Get WhatsApp Link (`whatsapp`)
+Get the link (Deep Link) to start a conversation with the agent on WhatsApp (if configured).
 
 ```bash
 b44cli agents whatsapp <AgentName>
 ```
 
 ---
-[חזרה לתוכן העניינים](../README.md)
-</div>
+[Back to Table of Contents](../README.md)

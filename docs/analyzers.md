@@ -1,11 +1,9 @@
-<div dir="rtl" style="text-align: right;">
-
 # 📊 Base44 CLI Analyzers Guide
 
-מדריך זה מפרט את יכולות הניתוח השונות הזמינות בפקודה `b44cli analyze`.
-כל אנלייזר נועד לספק תובנה שונה על הנתונים שלכם.
+This guide details the various analysis capabilities available in the `b44cli analyze` command.
+Each analyzer is designed to provide different insights into your data.
 
-## שימוש כללי
+## General Usage
 
 ```bash
 b44cli analyze -e <EntityName> <AnalyzerType> [options]
@@ -15,17 +13,17 @@ b44cli analyze -e <EntityName> <AnalyzerType> [options]
 
 ## 1. Size Analyzer (`size`)
 
-מנתח את משקל הנתונים (בבתים) עבור כל שדה. שימושי לאיתור שדות "כבדים" שמנפחים את מסד הנתונים.
+Analyzes the data size (in bytes) for each field. Useful for identifying "heavy" fields that inflate the database.
 
-*   **קלט:** סורק את כל השדות ברשומות.
-*   **פלט:** רשימת שדות מדורגת לפי גודל כולל (Total Size).
-*   **נתונים בפלט:**
-    *   `rank`: דירוג השדה (1 = הכבד ביותר).
-    *   `totalSize`: סך הכל תווים/בתים שתופס השדה בכל הרשומות שנבדקו.
-    *   `avgSize`: גודל ממוצע לרשומה.
-    *   `fillRate`: באיזה אחוז מהרשומות השדה קיים.
+*   **Input:** Scans all fields in records.
+*   **Output:** List of fields ranked by total size.
+*   **Output Data:**
+    *   `rank`: Field ranking (1 = heaviest).
+    *   `totalSize`: Total characters/bytes occupied by the field across all scanned records.
+    *   `avgSize`: Average size per record.
+    *   `fillRate`: Percentage of records where the field exists.
 
-**דוגמה:**
+**Example:**
 ```bash
 b44cli analyze -e Posts size
 ```
@@ -34,18 +32,18 @@ b44cli analyze -e Posts size
 
 ## 2. Quality Analyzer (`quality`)
 
-בודק את איכות ושלמות הנתונים. מסייע בזיהוי שדות ריקים או לא עקביים.
+Checks data quality and completeness. Helps identify empty or inconsistent fields.
 
-*   **קלט:** סורק את כל השדות.
-*   **פלט:** רשימת שדות ממוינת לפי אחוז המילוי (מהגרוע לטוב).
-*   **נתונים בפלט:**
-    *   `filled`: מספר רשומות עם ערך תקין.
-    *   `empty`: מספר רשומות עם ערך ריק (מחרוזת ריקה / אובייקט ריק).
-    *   `null`: מספר רשומות בהן השדה `null` או `undefined`.
-    *   `fillRate`: אחוז הרשומות התקינות.
-    *   `types`: טיפוסי הנתונים שנמצאו בשדה (למשל `string, null`).
+*   **Input:** Scans all fields.
+*   **Output:** List of fields sorted by fill rate (from worst to best).
+*   **Output Data:**
+    *   `filled`: Number of records with valid values.
+    *   `empty`: Number of records with empty values (empty string / empty object).
+    *   `null`: Number of records where the field is `null` or `undefined`.
+    *   `fillRate`: Percentage of valid records.
+    *   `types`: Data types found in the field (e.g., `string, null`).
 
-**דוגמה:**
+**Example:**
 ```bash
 b44cli analyze -e Users quality
 ```
@@ -54,15 +52,15 @@ b44cli analyze -e Users quality
 
 ## 3. Schema Analyzer (`schema`)
 
-ממפה את מבנה הנתונים בפועל (Schema Discovery).
+Maps the actual data structure (Schema Discovery).
 
-*   **קלט:** סורק את כל השדות.
-*   **פלט:** רשימת שדות אלפביתית והטיפוסים שלהם.
-*   **נתונים בפלט:**
-    *   `field`: שם השדה.
-    *   `type`: טיפוס הנתונים (למשל `string`, `boolean`, `number`, `array`). אם יש ערכים מעורבים, יציג למשל `string | number`.
+*   **Input:** Scans all fields.
+*   **Output:** Alphabetical list of fields and their types.
+*   **Output Data:**
+    *   `field`: Field name.
+    *   `type`: Data type (e.g., `string`, `boolean`, `number`, `array`). If there are mixed values, it will display e.g., `string | number`.
 
-**דוגמה:**
+**Example:**
 ```bash
 b44cli analyze -e Products schema
 ```
@@ -71,19 +69,19 @@ b44cli analyze -e Products schema
 
 ## 4. Length Analyzer (`length`)
 
-בודק את אורך התוכן של **שדה ספציפי**. שימושי למציאת חריגות (טקסטים ארוכים מדי או קצרים מדי).
+Checks the content length of a **specific field**. Useful for finding outliers (texts that are too long or too short).
 
-*   **דגלים נדרשים:** `--field <name>`
-*   **דגלים אופציונליים:**
-    *   `--threshold <n>`: סף לאורך (ברירת מחדל: 100).
-    *   `--mode <lt|gt>`: מצב השוואה - קטן מ (`lt`) או גדול מ (`gt`).
-*   **פלט:** סטטיסטיקות אורך ורשימת רשומות שעונות על התנאי.
-*   **נתונים בפלט:**
-    *   `min/max/avg`: נתוני אורך כלליים.
-    *   `matchingCount`: כמה רשומות נמצאו תואמות לסף.
-    *   `matchingRecords`: רשימת ה-IDs והאורך שלהם, כולל תצוגה מקדימה (preview) של התוכן.
+*   **Required flags:** `--field <name>`
+*   **Optional flags:**
+    *   `--threshold <n>`: Length threshold (default: 100).
+    *   `--mode <lt|gt>`: Comparison mode - less than (`lt`) or greater than (`gt`).
+*   **Output:** Length statistics and list of records meeting the condition.
+*   **Output Data:**
+    *   `min/max/avg`: General length data.
+    *   `matchingCount`: Number of records found matching the threshold.
+    *   `matchingRecords`: List of IDs and their lengths, including a preview of the content.
 
-**דוגמה (מציאת כותרות ארוכות מ-50 תווים):**
+**Example (finding titles longer than 50 characters):**
 ```bash
 b44cli analyze -e Articles length --field title --threshold 50 --mode gt
 ```
@@ -92,18 +90,16 @@ b44cli analyze -e Articles length --field title --threshold 50 --mode gt
 
 ## 5. Distinct Analyzer (`distinct`)
 
-סופר ערכים ייחודיים ב**שדה ספציפי**. שימושי להבנת התפלגות קטגוריות או סטטוסים.
+Counts unique values in a **specific field**. Useful for understanding the distribution of categories or statuses.
 
-*   **דגלים נדרשים:** `--field <name>`
-*   **פלט:** רשימת הערכים הנפוצים ביותר.
-*   **נתונים בפלט:**
-    *   `uniqueValues`: סה"כ ערכים שונים שנמצאו.
-    *   `nullCount`: כמה פעמים הופיע null.
-    *   `values`: טבלה של הערך (`value`) ומספר המופעים שלו (`count`), מדורג מהנפוץ לנדיר.
+*   **Required flags:** `--field <name>`
+*   **Output:** List of most common values.
+*   **Output Data:**
+    *   `uniqueValues`: Total number of different values found.
+    *   `nullCount`: Number of times null appeared.
+    *   `values`: Table of the value (`value`) and its occurrence count (`count`), ranked from most common to rare.
 
-**דוגמה (בדיקת התפלגות סטטוסים):**
+**Example (checking status distribution):**
 ```bash
 b44cli analyze -e Orders distinct --field status
 ```
-
-</div>

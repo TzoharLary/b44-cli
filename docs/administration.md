@@ -1,50 +1,47 @@
-<div dir="rtl" style="text-align: right;">
+# 🛡️ Administration and Management
 
-# 🛡️ אדמיניסטרציה וניהול (Administration)
+Commands for managing users, permissions, and logs in the system.
 
-פקודות לניהול משתמשים, הרשאות ולוגים במערכת.
+## 👥 User Management (`users`)
 
-## 👥 ניהול משתמשים (`users`)
+The `users` command is used to invite new users to the project.
 
-הפקודה `users` משמשת להזמנת משתמשים חדשים לפרויקט.
+#### Invite User (`invite`)
 
-#### הזמנת משתמש (`invite`)
-
-שליחת הזמנה למשתמש להצטרף לאפליקציה.
+Send an invitation for a user to join the application.
 
 ```bash
 b44cli users invite <email> --role <role>
 ```
 
-*   `--role`: תפקיד המשתמש (`user` או `admin`). ברירת מחדל: `user`.
+*   `--role`: User role (`user` or `admin`). Default: `user`.
 
-**דוגמה:**
+**Example:**
 ```bash
 b44cli users invite colleague@company.com --role admin
 ```
 
 ---
 
-## 📜 ניהול לוגים (`logs`)
+## 📜 Log Management (`logs`)
 
-הפקודה `logs` מאפשרת צפייה בלוגים של המערכת וסטטיסטיקות שימוש.
+The `logs` command allows viewing system logs and usage statistics.
 
-> ⚠️ **שים לב:** חלק מפקודות הלוגים תלויות בגרסת ה-SDK ובזמינות Gateway מורחב.
+> ⚠️ **Note:** Some log commands depend on the SDK version and extended Gateway availability.
 
-#### צפייה בסטטיסטיקות (`stats`)
-מציג סטטיסטיקות כלליות על האפליקציה (מספר משתמשים, דפים נצפים).
+#### View Statistics (`stats`)
+Display general statistics about the application (number of users, page views).
 
 ```bash
 b44cli logs stats
 ```
 
-#### רישום לוג ידני (`log`)
-רישום ידני של ביקור בדף או פעולה (לצרכי בדיקה).
+#### Manual Log Entry (`log`)
+Manual recording of a page visit or action (for testing purposes).
 
 ```bash
 b44cli logs log "HomePage_Visit"
 ```
 
 ---
-[חזרה לתוכן העניינים](../README.md)
-</div>
+[Back to Table of Contents](../README.md)

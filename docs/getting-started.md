@@ -1,12 +1,10 @@
-<div dir="rtl" style="text-align: right;">
+# 🚀 Installation and Getting Started Guide
 
-# 🚀 מדריך התקנה והתחלה (Getting Started)
+This guide will walk you through the initial installation process of the CLI, connecting to the Gateway, and logging into the system.
 
-מדריך זה ילווה אותך בתהליך ההתקנה הראשוני של ה-CLI, חיבור ל-Gateway והתחברות למערכת.
+## 📦 Installation
 
-## 📦 התקנה
-
-יש לשכפל את הפרויקט ולהתקין תלויות:
+Clone the project and install dependencies:
 
 ```bash
 git clone https://github.com/TzoharLary/base44-cli.git
@@ -15,20 +13,20 @@ npm install
 npm link
 ```
 
-## ⚙️ הגדרות ראשוניות (Setup)
+## ⚙️ Initial Setup
 
-ה-CLI פועל בתצורת Gateway בלבד (Thin Client). עליך להגדיר את משתני הסביבה כדי לחבר אותו לפונקציית ה-Gateway שלך ב-Base44.
+The CLI operates in Gateway-only mode (Thin Client). You need to configure environment variables to connect it to your Gateway function in Base44.
 
-### 1. אתחול פרויקט
-הרץ את הפקודה `init` כדי ליצור קובץ `.env` בסיסי בתיקייה הנוכחית:
+### 1. Project Initialization
+Run the `init` command to create a basic `.env` file in the current directory:
 
 ```bash
 b44cli init
 ```
-פקודה זו יוצרת תיקיית `.base44` (אם לא קיימת) וקובץ `.env` עם הגדרות ברירת מחדל.
+This command creates a `.base44` directory (if it doesn't exist) and a `.env` file with default settings.
 
-### 2. עריכת הגדרות
-פתח את קובץ ה-`.env` שנוצר והגדר את המשתנים הבאים:
+### 2. Edit Settings
+Open the created `.env` file and set the following variables:
 
 ```ini
 # Gateway URL (Deploy 'cliGatewayThin' function first)
@@ -38,45 +36,44 @@ BASE44_GATEWAY_URL=https://<your-base44-domain>/_functions/cliGatewayThin
 ACCESS_TOKEN=your-access-token
 ```
 
-### 3. בדיקת הגדרות (`env`)
-כדי לוודא שההגדרות נטענו כהלכה:
+### 3. Check Settings (`env`)
+To verify that the settings are loaded correctly:
 
 ```bash
 b44cli env
 ```
-פקודה זו תציג את ה-URL של ה-Gateway, את סטטוס הטוקן (קיים/חסר), ואת מצב ה-SDK.
+This command will display the Gateway URL, token status (exists/missing), and SDK state.
 
-## 🔐 אימות והתחברות (`auth`)
+## 🔐 Authentication and Login (`auth`)
 
-ה-CLI תומך במספר פקודות לניהול משתמשים ואימות.
+The CLI supports several commands for user management and authentication.
 
-### התחברות (`login`)
-התחברות באמצעות אימייל וסיסמה (מול המערכת של Base44):
+### Login (`login`)
+Log in using email and password (against Base44 system):
 
 ```bash
 b44cli auth login -e user@example.com -p password123
 ```
-הפקודה תשמור את ה-Token שהתקבל בקובץ ה-`.env` המקומי ותאפשר גישה לפעולות המוגבלות למשתמשים רשומים.
+The command will save the received token in the local `.env` file and allow access to operations restricted to registered users.
 
-### הרשמה (`register`)
-יצירת משתמש חדש במערכת:
+### Registration (`register`)
+Create a new user in the system:
 
 ```bash
 b44cli auth register -e newuser@example.com -p securepass
 ```
-ניתן להוסיף קוד הפניה עם `-r <code>`.
+You can add a referral code with `-r <code>`.
 
-### בדיקת סטטוס ("מי אני")
-לקבלת פרטי המשתמש המחובר:
+### Status Check ("Who am I")
+To get details of the logged-in user:
 
 ```bash
 b44cli auth me
 ```
-או לבדיקה בוליאנית האם אתה מחובר:
+Or for a boolean check if you're logged in:
 ```bash
 b44cli auth check
 ```
 
 ---
-[חזרה לתוכן העניינים](../README.md)
-</div>
+[Back to Table of Contents](../README.md)

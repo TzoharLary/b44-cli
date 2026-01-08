@@ -9,12 +9,13 @@ Use this table to map user natural language requests to the correct CLI executab
 
 | User Intent / Keywords | **Exec Command** | **Explanation** |
 |:---|:---|:---|
-| **READ** / Get / Fetch / Find / Search / Look up | `b44cli query` | The `query` command handles all read operations. ראה [Data Management](../docs/data-management.md) || **ANALYZE** / Inspect / Check Schema / Structure | `b44cli analyze` | ראה [Analyzers](../docs/analyzers.md) |
-| **CREATE** / Add / New / Insert / Generate | `b44cli create` | ראה [Data Management](../docs/data-management.md) |
-| **UPDATE** / Edit / Modify / Change / Patch | `b44cli update` | ראה [Data Management](../docs/data-management.md) |
-| **DELETE** / Remove / Destroy / Clear | `b44cli delete` | ראה [Data Management](../docs/data-management.md) |
-| **RUN** / Execute / Call / Invoke / Trigger | `b44cli func` | ראה [Automation](../docs/automation.md) |
-| **CHECK** / Verify / Status / Config | `b44cli env` | ראה [Getting Started](../docs/getting-started.md) |
+| **READ** / Get / Fetch / Find / Search / Look up | `b44cli query` | The `query` command handles all read operations. See [Data Management](../docs/data-management.md) |
+| **ANALYZE** / Inspect / Check Schema / Structure | `b44cli analyze` | See [Analyzers](../docs/analyzers.md) |
+| **CREATE** / Add / New / Insert / Generate | `b44cli create` | See [Data Management](../docs/data-management.md) |
+| **UPDATE** / Edit / Modify / Change / Patch | `b44cli update` | See [Data Management](../docs/data-management.md) |
+| **DELETE** / Remove / Destroy / Clear | `b44cli delete` | See [Data Management](../docs/data-management.md) |
+| **RUN** / Execute / Call / Invoke / Trigger | `b44cli func` | See [Automation](../docs/automation.md) |
+| **CHECK** / Verify / Status / Config | `b44cli env` | See [Getting Started](../docs/getting-started.md) |
 
 ## 💡 Code Examples (Few-Shot Prompting)
 

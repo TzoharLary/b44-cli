@@ -1,115 +1,112 @@
-<div dir="rtl" style="text-align: right;">
+# 🗃️ Data Management
 
-# 🗃️ ניהול נתונים (Data Management)
+The CLI provides complete CRUD (Create, Read, Update, Delete) capabilities for managing entities in Base44.
 
-ה-CLI מספק יכולות CRUD (Create, Read, Update, Delete) מלאות לניהול ישויות ב-Base44.
+## 📖 Reading Data (`query`)
 
-## 📖 קריאת נתונים (`query`)
+The `query` command allows you to retrieve data with advanced filtering.
 
-הפקודה `query` מאפשרת שליפת נתונים עם סינונים מתקדמים.
-
-#### תחביר בסיסי
+#### Basic Syntax
 ```bash
 b44cli query -e <EntityName> [options]
 ```
 
-#### דוגמאות שימוש:
+#### Usage Examples:
 
-1.  **שליפת טבלה:** שליפת 10 רשומות אחרונות כטבלה.
+1.  **Fetching a table:** Retrieve the last 10 records as a table.
     ```bash
     b44cli query -e Products -l 10 -o table
     ```
 
-2.  **סינון פשוט:** שליפת רשומות שבהן הסטטוס הוא 'active'.
+2.  **Simple filtering:** Retrieve records where status is 'active'.
     ```bash
     b44cli query -e Users --filter '{"status": "active"}'
     ```
 
-3.  **חיפוש לפי ID:**
+3.  **Search by ID:**
     ```bash
     b44cli query -e Orders --id "order-12345"
     ```
 
-4.  **בחירת שדות ספציפיים (`select`):**
+4.  **Select specific fields (`select`):**
     ```bash
     b44cli query -e Articles --select "id,title,author"
     ```
 
-5.  **שמירה לקובץ:**
+5.  **Save to file:**
     ```bash
     b44cli query -e Logs --save ./output/logs.json
     ```
 
 ---
 
-## ➕ יצירת נתונים (`create`)
+## ➕ Creating Data (`create`)
 
-יצירת רשומות חדשות בישות.
+Create new records in an entity.
 
-#### תחביר בסיסי
+#### Basic Syntax
 ```bash
 b44cli create -e <EntityName> [options]
 ```
 
-#### דוגמאות:
+#### Examples:
 
-1.  **יצירה מ-JSON inline:**
+1.  **Create from inline JSON:**
     ```bash
     b44cli create -e Tasks -d '{"title": "New Task", "priority": 1}'
     ```
 
-2.  **יצירה מקובץ:**
+2.  **Create from file:**
     ```bash
     b44cli create -e Users --data-file ./new_user.json
     ```
 
 ---
 
-## ✏️ עדכון נתונים (`update`)
+## ✏️ Updating Data (`update`)
 
-עדכון רשומה קיימת לפי ID.
+Update an existing record by ID.
 
-#### תחביר בסיסי
+#### Basic Syntax
 ```bash
 b44cli update -e <EntityName> --id <RecordID> [options]
 ```
 
-#### דוגמאות:
+#### Examples:
 
-1.  **עדכון שדה בודד:**
+1.  **Update a single field:**
     ```bash
     b44cli update -e Products --id "prod-1" -d '{"price": 99.9}'
     ```
 
-2.  **עדכון תוכן מקובץ טקסט (למשל Markdown):**
+2.  **Update content from text file (e.g., Markdown):**
     ```bash
     b44cli update -e Docs --id "doc-1" --raw-file ./content.md --raw-field "body"
     ```
 
 ---
 
-## 🗑️ מחיקת נתונים (`delete`)
+## 🗑️ Deleting Data (`delete`)
 
-מחיקת רשומות מהדאטהבייס. **זהירות: הפעולה בלתי הפיכה.**
+Delete records from the database. **Warning: This operation is irreversible.**
 
-#### תחביר בסיסי
+#### Basic Syntax
 ```bash
 b44cli delete -e <EntityName> [options]
 ```
 
-#### דוגמאות:
+#### Examples:
 
-1.  **מחיקה לפי ID:**
+1.  **Delete by ID:**
     ```bash
     b44cli delete -e Comments --id "c-123"
     ```
 
-2.  **מחיקה מרובה לפי פילטר (Bulk Delete):**
-    מחיקת כל הניסיונות הכושלים:
+2.  **Bulk delete by filter:**
+    Delete all failed attempts:
     ```bash
     b44cli delete -e Logs --filter '{"status": "error"}'
     ```
 
 ---
-[חזרה לתוכן העניינים](../README.md)
-</div>
+[Back to Table of Contents](../README.md)

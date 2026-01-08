@@ -10,15 +10,15 @@
 
 <br>
 
-**כלי שורת פקודה מקצועי לניהול יישומי Base44**
+**Professional Command-Line Tool for Managing Base44 Applications**
 
-*נוצר ע"י [צוהר לרי](https://github.com/TzoharLary)*
+*Created by [Tzohar Lary](https://github.com/TzoharLary)*
 
 <br>
 
 ---
 
-[📦 התקנה מהירה](#-quick-start) • [📖 אינדקס תיעוד](#-documentation) • [🤖 מדריך AI](#-ai-agents)
+[📦 Quick Installation](#-quick-start) • [📖 Documentation Index](#-documentation) • [🤖 AI Guide](#-ai-agents)
 
 ---
 
@@ -27,7 +27,7 @@
 <br>
 
 > [!CAUTION]
-> **פרויקט לא רשמי** — כלי זה פותח על ידי הקהילה ואינו משויך רשמית לחברת Base44. השימוש באחריות המשתמש.
+> **Unofficial Project** — This tool was developed by the community and is not officially affiliated with Base44. Use at your own risk.
 
 <br>
 
@@ -42,29 +42,29 @@ cd base44-cli && npm install && npm link
 b44cli init
 ```
 
-> **[למדריך ההתקנה המלא (Setup Guide) »](docs/getting-started.md)**
+> **[Full Installation Guide (Setup Guide) »](docs/getting-started.md)**
 
 <br>
 
-## 📖 תיעוד (Documentation)
+## 📖 Documentation
 
-התיעוד מחולק לנושאים לנוחיותך:
+Documentation is organized by topics for your convenience:
 
-| מסמך | תיאור |
+| Document | Description |
 |:---|:---|
-| **[🚀 Getting Started](docs/getting-started.md)** | מדריך התקנה, הגדרת Gateway, ופקודות ראשונות (`init`, `auth`). |
-| **[🗃️ Data Management](docs/data-management.md)** | ניהול נתונים מלא: יצירה, קריאה, עדכון ומחיקה (`CRUD`). |
-| **[📊 Data Analysis](docs/analyzers.md)** | כלי ניתוח נתונים: סכמה, איכות, גודל ועוד (`analyze`). |
-| **[⚡ Automation](docs/automation.md)** | אוטומציה מתקדמת: Pipelines, פונקציות ואינטגרציות (`pipe`, `func`). |
-| **[🤖 AI Agents](docs/ai-agents.md)** | ניהול שיחות עם סוכני AI (`agents`). |
-| **[🛡️ Administration](docs/administration.md)** | ניהול משתמשים ולוגים (`users`, `logs`). |
-| **[🛠️ Development](docs/development.md)** | מדריך למפתחים המעוניינים לתרום לפרויקט. |
+| **[🚀 Getting Started](docs/getting-started.md)** | Installation guide, Gateway setup, and initial commands (`init`, `auth`). |
+| **[🗃️ Data Management](docs/data-management.md)** | Complete data management: Create, Read, Update, and Delete (`CRUD`). |
+| **[📊 Data Analysis](docs/analyzers.md)** | Data analysis tools: schema, quality, size, and more (`analyze`). |
+| **[⚡ Automation](docs/automation.md)** | Advanced automation: Pipelines, functions, and integrations (`pipe`, `func`). |
+| **[🤖 AI Agents](docs/ai-agents.md)** | Manage conversations with AI agents (`agents`). |
+| **[🛡️ Administration](docs/administration.md)** | User and log management (`users`, `logs`). |
+| **[🛠️ Development](docs/development.md)** | Guide for developers interested in contributing to the project. |
 
 <br>
 
 ## 🤖 AI Agents Guide
 
-אם אתה סוכן AI (או מפתח בוטים), אנא קרא את המדריך הייעודי:
+If you are an AI agent (or bot developer), please read the dedicated guide:
 👉 **[AI Agent Guide (Intents & Prompts)](docs/ai-guide.md)**
 
 <br>
